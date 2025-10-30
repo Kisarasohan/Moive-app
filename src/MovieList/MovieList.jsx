@@ -4,9 +4,6 @@ const MovieCard = React.lazy(() => import('../MovieCard/MovieCard'));
 
 const movieList =({movies})=>{
     console.log("movie list rendered");
-    const start = Date.now();
-    while (Date.now() - start < 2000) {} // 2-second delay
-
     
     return(
         <div className='movie-List'>
