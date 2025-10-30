@@ -4,7 +4,7 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    padding: 0 20px;
+    padding: 0 10px;
   }
   
   
@@ -74,22 +74,20 @@
   }
 .app-heading {
   text-align: center;
-  margin-top: 50px; /* space below top of page */
+  margin-top: top;
   margin-bottom: 10px;
   font-size: 1.5rem;
-  color: #2b2828;
+  color: #e2dddd;
 }
 
 .navbar {
-  background-color: #222;
+  background-color: #a94bd4;
   width: 100%;
-  padding: 10px 0;
+  padding: 0px 0;
   position: fixed;
-  top: 60px; /* pushes navbar below heading */
+  top: 0px; /* pushes navbar below heading */
   left: 0;
-  z-index: 1000;
+  z-index: 50;
 }
 
-.App {
-  padding-top: 140px; /* ensures content doesn't hide behind navbar */
-}
+

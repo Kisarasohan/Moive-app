@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import axios from 'axios';
 import fetchapis from '../constants/constants';
+//const fetchapis = React.lazy(() => import('../constants/constants'));
 export const Quote = () => {
 
    const [quotes,setQuotes] = useState(['']);
@@ -22,14 +23,13 @@ export const Quote = () => {
       };
     
       const handleChange = (e) => {
-        setQuotes(e.target.value);
         fetchQuotes();
       }
       return(
     <div>
     <h2>Quote of the day</h2>
       <button onClick={handleChange}>Get Quote</button>
-      <p>{quotes}</p>
+       <p>{quotes}</p>
     </div>
       )
 

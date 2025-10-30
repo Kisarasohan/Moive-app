@@ -24,10 +24,10 @@ function SearchBar({onSearch}) {
     
     return(
       <>
-      <h2 className="app-heading">Find It - The Ultimate Movie Search Tool </h2>
+      
       <nav className='navbar'>
+        <h2 className="app-heading">Find It - The Ultimate Movie Search Tool </h2>
         <div className='navbar-container'>
-        
         <div className='navbar-toggle' onClick={toggleMenu}>
           <div className='bar'></div>
           <div className='bar'></div>

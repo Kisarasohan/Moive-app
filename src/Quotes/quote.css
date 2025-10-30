@@ -4,6 +4,7 @@
   padding: 20px;
   line-height: 1.6;
   word-wrap: break-word;
+  top: 100px;
 }
 .quote-button {
   background-color: #4CAF50;
