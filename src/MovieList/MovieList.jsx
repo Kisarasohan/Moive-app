@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-//const MovieCard = React.lazy(() => import('../MovieCard/MovieCard'));
+const MovieCard = React.lazy(() => import('../MovieCard/MovieCard'));
 
 const MovieList = ({ movies }) => {
   return (
