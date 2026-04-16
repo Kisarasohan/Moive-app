@@ -1,17 +1,135 @@
-.quote-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  line-height: 1.6;
-  word-wrap: break-word;
-  top: 100px;
+/* ── QUOTE PAGE ──────────────────────────────── */
+.quote-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #0b0c0e;
+  display: flex;
+  flex-direction: column;
 }
-.quote-button {
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px 20px;
+
+/* Mini nav */
+.quote-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  background: rgba(11, 12, 14, 0.95);
+  border-bottom: 1px solid #1e2127;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.quote-nav-brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  color: #4ade80;
+  text-decoration: none;
+}
+
+.quote-back {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #6b7280;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+
+.quote-back:hover { color: #e8e9eb; }
+
+/* ── CENTERED CONTENT ────────────────────────── */
+.quote-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.quote-heading {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.quote-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: #38bdf8;
+  margin-bottom: 40px;
+  letter-spacing: 0.04em;
+}
+
+/* Quote display box */
+.quote-box {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  background: #111316;
+  border: 1px solid #1e2127;
+  border-left: 3px solid #4ade80;
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.quote-mark {
+  font-family: 'DM Serif Display', serif;
+  font-size: 4rem;
+  color: #4ade80;
+  line-height: 0;
+  position: absolute;
+  top: 24px;
+  left: 16px;
+  opacity: 0.4;
+}
+
+.quote-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  color: #e8e9eb;
+  line-height: 1.75;
+  font-style: italic;
+  padding-left: 8px;
+}
+
+/* Button */
+.quote-btn {
+  padding: 13px 36px;
+  background: #4ade80;
+  color: #0b0c0e;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  margin-top: 10px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.quote-btn:hover:not(:disabled) {
+  background: #86efac;
+  transform: translateY(-1px);
+}
+
+.quote-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── MOBILE ──────────────────────────────────── */
+@media (max-width: 640px) {
+  .quote-nav { padding: 0 18px; }
+  .quote-box { padding: 22px 20px; }
+  .quote-text { font-size: 15px; }
+  .quote-btn { width: 100%; max-width: 320px; }
 }

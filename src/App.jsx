@@ -9,53 +9,57 @@ import { Quote } from './Quotes/Quote';
 
 function App() {
   const [movies, setMovies] = useState([]);
-  const [SearchQuery, setSearchQuery] = useState('');
-  const [error,setError] = useState('');
- 
+  const [searchQuery, setSearchQuery] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    console.log("inside useEffect");
-    
-    if(!SearchQuery) return;
-    
+    if (!searchQuery) return;
     fetchMovies();
-  },[SearchQuery]);
-  
-  //function to fetch movies based on search query.
+  }, [searchQuery]);
+
   const fetchMovies = async () => {
-    try{
-      const response = await axios.get(fetchapis.api_url,{
-        params:{
+    try {
+      const response = await axios.get(fetchapis.api_url, {
+        params: {
           apikey: fetchapis.api_key,
-          s: SearchQuery
+          s: searchQuery,
         },
       });
-      if(response.data.Response === 'True'){
+      if (response.data.Response === 'True') {
         setMovies(response.data.Search);
         setError('');
-      }else{
+      } else {
         setMovies([]);
         setError(response.data.Error);
       }
-      console.log("response",response);
-      console.log("value  of search in app.js" + SearchQuery);
-      
-    }catch(error){
-      console.error("Error fetching the movie data",error);
+    } catch (err) {
+      console.error('Error fetching movie data', err);
+      setError('Something went wrong. Please try again.');
     }
   };
-  return(
-    <Router>
-    <div className='App'>
-        <SearchBar onSearch={setSearchQuery} />
-        {error && <p className='error-message'>{error}</p>}    
-    </div>
-    <Routes>
-        <Route path="/" element={<MovieList movies={movies}/>}/>
-        <Route path="/quote" element={<Quote/>}/>
+
+  return (
+    <Router basename="/sohankisara.dev.in/Projects/Movies">
+      <Routes>
+
+        {/* HOME — SearchBar + results only here */}
+        <Route
+          path="/"
+          element={
+            <div className="App">
+              <SearchBar onSearch={setSearchQuery} />
+              {error && <p className="error-message">{error}</p>}
+              <MovieList movies={movies} />
+            </div>
+          }
+        />
+
+        {/* QUOTE — completely separate page, no SearchBar */}
+        <Route path="/quote" element={<Quote />} />
+
       </Routes>
     </Router>
-    
-  )
+  );
 }
+
 export default App;
